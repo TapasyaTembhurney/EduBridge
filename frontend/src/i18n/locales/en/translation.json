@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "children": "Children",
+    "sessions": "Sessions",
+    "resources": "Resources",
+    "feedback": "Feedback",
+    "donations": "Donations",
+    "login": "Login",
+    "logout": "Logout",
+    "joinVolunteer": "Join as Volunteer"
+  },
+  "home": {
+    "welcome": "Welcome to EduBridge",
+    "tagline": "A Community Education Platform"
+  },
+  "buttons": {
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "upload": "Upload"
+  }
+}

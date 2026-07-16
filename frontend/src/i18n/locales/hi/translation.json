@@ -1,0 +1,23 @@
+{
+  "home": "होम",
+  "nav": {
+  "dashboard": "डैशबोर्ड",
+  "children": "बच्चे",
+  "sessions": "सेशन",
+  "resources": "रिसोर्स",
+  "feedback": "फ़ीडबैक",
+  "donations": "डोनेशन",
+  "login": "लॉग इन",
+  "logout": "लॉग आउट",
+  "joinVolunteer": "वॉलंटीयर के तौर पर जुड़ें"
+},
+"home": {
+  "welcome": "EduBridge में आपका स्वागत है",
+  "tagline": "एक कम्युनिटी एजुकेशन प्लेटफ़ॉर्म"
+},
+"buttons": {
+  "submit": "सबमिट",
+  "cancel": "कैंसल",
+  "upload": "अपलोड"
+}
+}
