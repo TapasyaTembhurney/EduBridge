@@ -11,6 +11,7 @@ import Resources from "./pages/Resources";
 import Feed from "./pages/Feed";
 import Donations from "./pages/Donations";
 import Profile from "./pages/Profile";
+import AIQuiz from "./pages/AIQuiz";
 
 function App() {
   return (
@@ -57,6 +58,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <Resources />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ai-quiz"
+            element={
+              <ProtectedRoute>
+                <AIQuiz />
               </ProtectedRoute>
             }
           />

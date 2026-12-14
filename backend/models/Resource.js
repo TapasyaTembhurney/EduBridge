@@ -1,16 +1,44 @@
+
 const mongoose = require("mongoose");
 
 const resourceSchema = new mongoose.Schema(
   {
-    title: { type: String, required: true, trim: true },
-    description: { type: String, maxlength: 1000 },
-    subject: { type: String, trim: true },
-    gradeLevel: { type: String, trim: true },
-    fileUrl: { type: String, required: true },
-    fileType: { type: String },
-    publicId: { type: String },
-    uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    downloads: { type: Number, default: 0 },
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    description: {
+      type: String,
+      maxlength: 1000,
+    },
+
+    subject: String,
+    gradeLevel: String,
+
+    fileUrl: {
+      type: String,
+      required: true,
+    },
+
+    downloadUrl: {
+      type: String,
+    },
+
+    fileType: String,
+    publicId: String,
+
+    uploadedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    downloads: {
+      type: Number,
+      default: 0,
+    },
   },
   { timestamps: true }
 );

@@ -1,11 +1,84 @@
 const Resource = require("../models/Resource");
+const cloudinary = require("../config/cloudinary");
 
-// @desc    Upload a new resource (file/PDF)
-// @route   POST /api/resources
-const uploadResource = async (req, res, next) => {
+// ==========================================
+// GET ALL RESOURCES
+// ==========================================
+const getResources = async (req, res) => {
+  try {
+    const resources = await Resource.find()
+      .populate("uploadedBy", "name email")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json(resources);
+  } catch (error) {
+    console.error("Get resources error:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch resources",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// GET RESOURCE BY ID
+// ==========================================
+const getResourceById = async (req, res) => {
+  try {
+    const resource = await Resource.findById(req.params.id).populate(
+      "uploadedBy",
+      "name email"
+    );
+
+    if (!resource) {
+      return res.status(404).json({
+        message: "Resource not found",
+      });
+    }
+
+    res.status(200).json(resource);
+  } catch (error) {
+    console.error("Get resource error:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch resource",
+      error: error.message,
+    });
+  }
+};
+
+// ==========================================
+// UPLOAD RESOURCE
+// ==========================================
+
+const uploadResource = async (req, res) => {
   try {
     if (!req.file) {
-      return res.status(400).json({ success: false, message: "Please attach a file" });
+      return res.status(400).json({
+        message: "Please upload a file",
+      });
+    }
+
+    const fileUrl = req.file.path;
+    const fileType = req.file.mimetype;
+
+    let downloadUrl = fileUrl;
+
+    // Generate correct download URL
+    if (fileType === "application/pdf" ||
+        fileType.startsWith("image/")) {
+
+      downloadUrl = fileUrl.replace(
+        "/upload/",
+        "/upload/fl_attachment/"
+      );
+
+    } else {
+      downloadUrl = fileUrl.replace(
+        "/raw/upload/",
+        "/raw/upload/fl_attachment/"
+      );
     }
 
     const resource = await Resource.create({
@@ -13,62 +86,63 @@ const uploadResource = async (req, res, next) => {
       description: req.body.description,
       subject: req.body.subject,
       gradeLevel: req.body.gradeLevel,
-      fileUrl: req.file.path,
-      fileType: req.file.mimetype,
+
+      fileUrl,
+      downloadUrl,
+      fileType,
+
       publicId: req.file.filename,
+
       uploadedBy: req.user._id,
     });
 
-    res.status(201).json({ success: true, data: resource });
+    res.status(201).json({
+      message: "Resource uploaded successfully",
+      resource,
+    });
+
   } catch (error) {
-    next(error);
+    console.error("Upload resource error:", error);
+
+    res.status(500).json({
+      message: "Failed to upload resource",
+      error: error.message,
+    });
   }
 };
 
-// @desc    Get all resources (optional filter by subject/gradeLevel)
-// @route   GET /api/resources
-const getResources = async (req, res, next) => {
+
+// ==========================================
+// DELETE RESOURCE
+// ==========================================
+const deleteResource = async (req, res) => {
   try {
-    const filter = {};
-    if (req.query.subject) filter.subject = req.query.subject;
-    if (req.query.gradeLevel) filter.gradeLevel = req.query.gradeLevel;
+    const resource = await Resource.findById(req.params.id);
 
-    const resources = await Resource.find(filter)
-      .populate("uploadedBy", "name")
-      .sort("-createdAt");
+    if (!resource) {
+      return res.status(404).json({
+        message: "Resource not found",
+      });
+    }
 
-    res.json({ success: true, count: resources.length, data: resources });
+    await Resource.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+      message: "Resource deleted successfully",
+    });
   } catch (error) {
-    next(error);
+    console.error("Delete resource error:", error);
+
+    res.status(500).json({
+      message: "Failed to delete resource",
+      error: error.message,
+    });
   }
 };
 
-// @desc    Get a single resource + increment download count
-// @route   GET /api/resources/:id
-const getResourceById = async (req, res, next) => {
-  try {
-    const resource = await Resource.findByIdAndUpdate(
-      req.params.id,
-      { $inc: { downloads: 1 } },
-      { new: true }
-    ).populate("uploadedBy", "name");
-    if (!resource) return res.status(404).json({ success: false, message: "Resource not found" });
-    res.json({ success: true, data: resource });
-  } catch (error) {
-    next(error);
-  }
+module.exports = {
+  uploadResource,
+  getResources,
+  getResourceById,
+  deleteResource,
 };
-
-// @desc    Delete a resource
-// @route   DELETE /api/resources/:id
-const deleteResource = async (req, res, next) => {
-  try {
-    const resource = await Resource.findByIdAndDelete(req.params.id);
-    if (!resource) return res.status(404).json({ success: false, message: "Resource not found" });
-    res.json({ success: true, message: "Resource deleted" });
-  } catch (error) {
-    next(error);
-  }
-};
-
-module.exports = { uploadResource, getResources, getResourceById, deleteResource };

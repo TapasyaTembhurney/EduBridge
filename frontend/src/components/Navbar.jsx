@@ -19,6 +19,7 @@ const Navbar = () => {
     { to: "/children", label: t("nav.children") },
     { to: "/sessions", label: t("nav.sessions") },
     { to: "/resources", label: t("nav.resources") },
+    { to: "/ai-quiz", label: "AI Quiz ✨" },
     { to: "/feed", label: t("nav.feedback") },
     { to: "/donations", label: t("nav.donations") },
   ];
@@ -46,7 +47,7 @@ const Navbar = () => {
         )}
 
         <div className="flex items-center gap-3">
-          <div className="flex gap-1 mr-2">
+          {/* <div className="flex gap-1 mr-2">
             <button 
             onClick={() => changeLanguage("en")}
             className={`text-xs px-2 py-1 rounded ${i18n.language === "en" ? "bg-white text text-primary-700" : "text-white"}`}
@@ -59,7 +60,7 @@ const Navbar = () => {
             >
               हिं
             </button>
-          </div>
+          </div> */}
 
           {user ? (
             <>

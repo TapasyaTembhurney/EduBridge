@@ -24,6 +24,7 @@ app.use("/api/sessions", require("./routes/sessionRoutes"));
 app.use("/api/resources", require("./routes/resourceRoutes"));
 app.use("/api/posts", require("./routes/postRoutes"));
 app.use("/api/donations", require("./routes/donationRoutes"));
+app.use("/api/ai", require("./routes/aiRoutes"));
 
 app.use(notFound);
 app.use(errorHandler);
